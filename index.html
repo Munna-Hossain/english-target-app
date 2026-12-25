@@ -1,0 +1,100 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 1st + 2nd Target App — Wisdom Sure Success</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f3efff;color:#241243;padding-bottom:150px}
+header{background:linear-gradient(135deg,#5b21b6,#9333ea);color:#fff;padding:22px 16px;text-align:center}
+h1{margin:0;font-size:24px}.sub{opacity:.92;margin-top:6px}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+input{width:100%;padding:13px;border:2px solid #c4b5fd;border-radius:12px;font-size:17px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{border:2px solid #c4b5fd;background:#f5f3ff;padding:11px 14px;border-radius:12px;font-size:16px;cursor:pointer;flex:1;min-width:90px}
+button.sel{background:#7c3aed;color:#fff;border-color:#7c3aed}
+button.can.sel{background:#16a34a;border-color:#16a34a}button.some.sel{background:#f59e0b;border-color:#f59e0b;color:#fff}button.no.sel{background:#dc2626;border-color:#dc2626}
+.mark{background:#f59e0b;color:#fff;border-radius:999px;padding:4px 10px;font-weight:700;float:right}
+a.pdf{display:block;background:#ede9fe;border:2px solid #7c3aed;color:#4c1d95;text-decoration:none;padding:15px;border-radius:14px;margin:10px 0;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #ddd6fe;padding:10px 14px;text-align:center;font-weight:700;z-index:9}
+#bar button{background:#7c3aed;color:#fff;max-width:420px}
+h2{color:#5b21b6} .topic{font-weight:700;font-size:17px}
+#result{display:none}canvas{max-width:100%;border:1px solid #ddd;border-radius:12px}
+
+.hero{background:linear-gradient(135deg,#4c1d95,#9333ea);color:#fff;border-radius:20px;padding:20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subcard{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0001;text-decoration:none;color:#241243}
+.subcard b{font-size:19px;color:#5b21b6}.barbg{height:12px;background:#ede9fe;border-radius:99px;overflow:hidden;margin:8px 0}
+.barfill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#16a34a);transition:.3s}
+.count{font-size:34px;font-weight:800}.nav{display:flex;gap:8px;overflow:auto;padding:8px 0}.nav a{background:#fff;color:#5b21b6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:99px;white-space:nowrap}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.count{font-size:28px}}
+</style></head><body>
+<header><h1>English 1st + 2nd Target App</h1><div class="sub">Wisdom Sure Success • SSC 2027<br>দুই পত্র মিলে ২০০, পাশ ৬৬ একসাথে</div></header>
+<main>
+
+<nav class="nav"><a href="#dashboard">🏠 Dashboard</a><a href="#library">📚 সাজেশন Library</a><a href="#p1sec">English 1st</a><a href="#p2sec">English 2nd</a><a href="#result">🎯 ফলাফল</a></nav>
+<section class="hero" id="dashboard"><div>SSC 2027 • English 1st পরীক্ষা ১৮ মার্চ ২০২৭</div><div class="count" id="countdown">— দিন বাকি</div><div>দুই পত্র মিলে ২০০, পাশ ৬৬ একসাথে। আজ থেকে প্রতিদিন একটু করে আগাও।</div></section>
+<div class="grid">
+<a class="subcard" href="#p1sec"><b>📖 English 1st Paper</b><div>Reading ৭০ + Writing ৩০</div><div class="barbg"><div class="barfill" id="prog1"></div></div><div id="prog1t">Progress ০%</div></a>
+<a class="subcard" href="#p2sec"><b>✍️ English 2nd Paper</b><div>Grammar ৬০ + Writing ৪০</div><div class="barbg"><div class="barfill" id="prog2"></div></div><div id="prog2t">Progress ০%</div></a>
+<a class="subcard" href="#library"><b>📚 সাজেশন Library</b><div>১ম + ২য় Super Suggestion PDF</div></a>
+<a class="subcard" href="#result"><b>🎯 আমার Target</b><div>পারি / কম পারি / পারি না থেকে হিসাব</div></a>
+</div>
+<div class="card"><h2>তোমার নাম</h2><input id="name" placeholder="নাম লিখো">
+<h2>লক্ষ — ১ম পত্র</h2><div class="btns" id="t1"></div>
+<h2>লক্ষ — ২য় পত্র</h2><div class="btns" id="t2"></div></div>
+<div class="card" id="library"><h2>📚 সাজেশন Library — PDF ডাউনলোড</h2>
+<a class="pdf" href="english-1st-super-suggestion.pdf" download>⬇ English 1st Paper — Super Suggestion PDF (২০ পেজ)</a>
+<a class="pdf" href="english-2nd-super-suggestion.pdf" download>⬇ English 2nd Paper — Super Suggestion PDF (২০ পেজ)</a></div>
+<div id="sections"></div>
+<div class="card" id="result"></div>
+</main>
+<div id="bar"><div id="status">সব topic-এ পারি / কম পারি / পারি না বেছে নাও</div><button onclick="showResult()">ফলাফল দেখো →</button></div>
+<script>
+const targets=[['pass','শুধু পাশ',33],['60','৬০',60],['70','৭০',70],['80','৮০+',82],['90','৯০+',92]];
+let target={t1:60,t2:60}, ans={};
+function mkTargets(id,key){const el=document.getElementById(id);targets.forEach(([v,l,n])=>{let b=document.createElement('button');b.textContent=l;if(n===60)b.classList.add('sel');b.onclick=()=>{target[key]=n;[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};el.appendChild(b)})}
+mkTargets('t1','t1');mkTargets('t2','t2');
+const P1=[['Seen Passage MCQ',7],['Seen Passage প্রশ্নের উত্তর',10],['Unseen Passage MCQ',5],['Unseen Information Transfer',5],['Unseen Summary',10],['Matching',5],['Re-arranging',8],['Poem MCQ ও প্রশ্ন',10],['Story MCQ ও প্রশ্ন',10],['Completing Story',15],['Dialogue',15]];
+const P2=[['Q1 Gap Filling with Clues',10],['Q2 Substitution Table',5],['Q3 Right Forms of Verbs',10],['Q4 Changing Sentences',10],['Q5 Tag Questions',5],['Q6 Suffix / Prefix',5],['Q7 Preposition',5],['Q8 Connectors',5],['Q9 Punctuation',5],['Q10 Paragraph',10],['Q11 Email / Letter / Application',10],['Q12 Composition',20]];
+const W1=['Completing Story: Honesty is the Best Policy','Completing Story: A Thirsty Crow','Completing Story: Unity is Strength','Completing Story: Slow and Steady Wins the Race','Dialogue: Importance of Learning English','Dialogue: Preparation for SSC Exam','Dialogue: Benefits of Early Rising','Summary Writing','Information Transfer','Seen Passage লিখিত উত্তর','Poem লিখিত উত্তর','Story লিখিত উত্তর'];
+const W2=['Paragraph: Traffic Jam','Paragraph: Load Shedding','Paragraph: Tree Plantation','Paragraph: A Book Fair','Paragraph: Water Pollution','Paragraph: Deforestation','Paragraph: A Winter Morning','Paragraph: Importance of Reading Newspaper','Paragraph: Mobile Phone','Paragraph: A Street Hawker','Paragraph: Dengue Fever','Paragraph: Environment Pollution','Application: Leave of Absence','Application: Setting up a Canteen','Application: Common Room','Email: Invitation to Birthday','Email: Preparation for Exam','Letter: Aim in Life','Letter: Importance of Physical Exercise','Composition: My Aim in Life','Composition: Wonders of Modern Science','Composition: Population Problem','Composition: Students and Social Service','Composition: A Journey by Train'];
+const secs=[['English 1st Paper — কোনটা পারো, কোনটা পারো না','p1',P1],['English 2nd Paper — কোনটা পারো, কোনটা পারো না','p2',P2],['Written — English 1st Paper লিখিত','w1',W1.map(x=>[x,10])],['Written — English 2nd Paper সাজেশন topic','w2',W2.map(x=>[x,10])]];
+const wrap=document.getElementById('sections');
+secs.forEach(([title,key,items])=>{let h=document.createElement('h2');h.id=key+'sec';h.textContent=title;wrap.appendChild(h);
+items.forEach(([name,mark],i)=>{let id=key+i;let c=document.createElement('div');c.className='card';
+c.innerHTML=`<span class="mark">${mark} নম্বর</span><div class="topic">${name}</div>`;
+let b=document.createElement('div');b.className='btns';
+[['can','✅ পারি'],['some','🟡 কম পারি'],['no','❌ পারি না']].forEach(([v,l])=>{let btn=document.createElement('button');btn.className=v;btn.textContent=l;btn.onclick=()=>{ans[id]={name,mark,level:v,sec:key};[...b.children].forEach(x=>x.classList.remove('sel'));btn.classList.add('sel');update()};b.appendChild(btn)});
+c.appendChild(b);wrap.appendChild(c)})});
+function score(a){let r=a.level==='can'?7.5:a.level==='some'?5:0.5;return r/10*a.mark}
+function calc(sec){return Object.values(ans).filter(a=>a.sec===sec).reduce((s,a)=>s+score(a),0)}
+function update(){let total=Object.keys(ans).length;
+let d1=Object.values(ans).filter(a=>a.sec==='p1').length,d2=Object.values(ans).filter(a=>a.sec==='p2').length;
+let pc1=Math.round(d1/P1.length*100),pc2=Math.round(d2/P2.length*100);
+document.getElementById('prog1').style.width=pc1+'%';document.getElementById('prog2').style.width=pc2+'%';
+document.getElementById('prog1t').textContent=`Progress ${pc1}% • সম্ভাব্য ${Math.round(calc('p1'))}/১০০`;
+document.getElementById('prog2t').textContent=`Progress ${pc2}% • সম্ভাব্য ${Math.round(calc('p2'))}/১০০`;document.getElementById('status').textContent=`${total}টা বলা হয়েছে • সম্ভাব্য ১ম ${Math.round(calc('p1'))}/১০০, ২য় ${Math.round(calc('p2'))}/১০০`}
+function showResult(){let e1=Math.round(calc('p1')),e2=Math.round(calc('p2')),tot=e1+e2;
+let must=Object.values(ans).filter(a=>(a.sec==='p1'||a.sec==='p2')&&a.level!=='can').sort((a,b)=>b.mark-a.mark);
+let rec=tot>=160?'৮০+ দুই পত্রেই':tot>=130?'৭০ লক্ষ ঠিক আছে':tot>=100?'৬০ লক্ষ ঠিক আছে':'আগে পাশের লক্ষ, তারপর ৬০';
+let r=document.getElementById('result');r.style.display='block';
+r.innerHTML=`<h2>ফলাফল — ${document.getElementById('name').value||'শিক্ষার্থী'}</h2>
+<p>সম্ভাব্য: ১ম পত্র <b>${e1}/১০০</b> (লক্ষ ${target.t1}, বাকি ${Math.max(0,target.t1-e1)})<br>
+২য় পত্র <b>${e2}/১০০</b> (লক্ষ ${target.t2}, বাকি ${Math.max(0,target.t2-e2)})<br>
+মোট <b>${tot}/২০০</b> ${tot>=66?'— পাশের উপরে':'— পাশ ৬৬ থেকে বাকি '+(66-tot)}</p>
+<p>তোমার লক্ষ হওয়া উচিত: <b>${rec}</b></p>
+<h3>পারতেই হবে (আগে এগুলো)</h3><ul>${must.map(a=>`<li>${a.name} — ${a.level==='some'?'কম পারো':'পারো না'}</li>`).join('')||'<li>সব পারো, এখন practice</li>'}</ul>
+<button onclick="makeForm()">⬇ ফর্ম Image ডাউনলোড</button><div id="formbox"></div>`;
+r.scrollIntoView({behavior:'smooth'})}
+function makeForm(){let e1=Math.round(calc('p1')),e2=Math.round(calc('p2'));
+let must=Object.values(ans).filter(a=>a.level!=='can').slice(0,18);
+let c=document.createElement('canvas');c.width=900;c.height=1200;let x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,900,1200);x.fillStyle='#5b21b6';x.fillRect(0,0,900,130);
+x.fillStyle='#fff';x.font='bold 38px sans-serif';x.fillText('Wisdom Sure Success',40,55);x.font='28px sans-serif';x.fillText('English 1st + 2nd Target Form',40,100);
+x.fillStyle='#241243';x.font='30px sans-serif';
+let lines=[`নাম: ${document.getElementById('name').value||''}`,`সম্ভাব্য ১ম পত্র: ${e1}/100  লক্ষ: ${target.t1}`,`সম্ভাব্য ২য় পত্র: ${e2}/100  লক্ষ: ${target.t2}`,`মোট: ${e1+e2}/200 (পাশ 66)`,'','যা যা করতে হবে:'];
+must.forEach(a=>lines.push(`- ${a.name} (${a.level==='some'?'কম পারি':'পারি না'})`));
+lines.forEach((l,i)=>x.fillText(l,40,190+i*42));
+let url=c.toDataURL('image/png');
+document.getElementById('formbox').innerHTML=`<p>ছবিটা চেপে ধরে Save করো, অথবা নিচের বাটনে ডাউনলোড করো।</p><img src="${url}" style="max-width:100%"><a class="pdf" href="${url}" download="english-target-form.png">⬇ Form Image ডাউনলোড</a>`}
+
+(function(){let exam=new Date('2027-03-18T10:00:00+06:00'),now=new Date();let days=Math.max(0,Math.ceil((exam-now)/86400000));document.getElementById('countdown').textContent=days+' দিন বাকি';})();
+</script></body></html>
