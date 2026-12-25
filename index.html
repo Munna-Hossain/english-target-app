@@ -34,21 +34,39 @@ body{font-size:var(--fs,16px)}button,input{font-size:1em}.topic{font-size:1.08em
 body.dark .fout{background:#1d1238}.hl{outline:4px solid #f59e0b!important}
 #featureList li{margin:5px 0}.small{font-size:.9em;opacity:.9}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr 1fr}}
+
+.nav{position:sticky;top:0;z-index:20;background:#f3efff;padding:10px 0}
+body.dark .nav{background:#17102b}
+#menuBtn{flex:0 0 auto;min-width:0;background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:800}
+.nav a.sel{background:#7c3aed;color:#fff}
+.view{display:none}.view.active{display:block}
+#menuBackdrop{position:fixed;inset:0;background:#0008;z-index:49;opacity:0;pointer-events:none;transition:.25s}
+#menuDrawer{position:fixed;top:0;left:0;height:100dvh;width:min(92vw,460px);background:#fff;z-index:50;overflow-y:auto;transform:translateX(-105%);transition:transform .25s;box-shadow:4px 0 24px #0004;padding-bottom:90px}
+body.dark #menuDrawer{background:#241243;color:#f3efff}
+body.menu-open{overflow:hidden}
+body.menu-open #menuBackdrop{opacity:1;pointer-events:auto}
+body.menu-open #menuDrawer{transform:translateX(0)}
+.drawerHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#5b21b6;color:#fff;padding:14px 16px;font-size:19px}
+.drawerHead button{flex:0 0 auto;min-width:0;background:#fff;color:#5b21b6;font-weight:800}
+#menuDrawer #features50{margin:0;border-radius:0;box-shadow:none}
+body.dark #menuDrawer #features50{background:#241243}
 </style></head><body>
 <header><h1 style="font-size:34px;letter-spacing:.5px">Wisdom Sure Success</h1><div style="font-size:20px;font-weight:700;margin-top:6px">English 1st + 2nd Target App</div><div class="sub">SSC 2027<br>দুই পত্র মিলে ২০০, পাশ ৬৬ একসাথে</div></header>
 <main>
-
-<nav class="nav"><a href="#dashboard">🏠 Dashboard</a><a href="#library">📚 সাজেশন Library</a><a href="#p1sec">English 1st</a><a href="#p2sec">English 2nd</a><a href="#result">🎯 ফলাফল</a></nav>
+<nav class="nav"><button id="menuBtn" onclick="openMenu()" aria-label="Menu খোলো">☰ Menu</button><a href="#dashboard" data-view="dashboard" onclick="return showView('dashboard')">🏠 Dashboard</a><a href="#library" data-view="library" onclick="return showView('library')">📚 সাজেশন Library</a><a href="#p1sec" data-view="topics" onclick="return showView('topics','p1sec')">English 1st</a><a href="#p2sec" data-view="topics" onclick="return showView('topics','p2sec')">English 2nd</a><a href="#result" data-view="result" onclick="showResult();return false">🎯 ফলাফল</a></nav>
+<section class="view active" id="view-dashboard">
 <section class="hero" id="dashboard"><div>SSC 2027 • English 1st পরীক্ষা ১৮ মার্চ ২০২৭</div><div class="count" id="countdown">— দিন বাকি</div><div>দুই পত্র মিলে ২০০, পাশ ৬৬ একসাথে। আজ থেকে প্রতিদিন একটু করে আগাও।</div></section>
 <div class="grid">
-<a class="subcard" href="#p1sec"><b>📖 English 1st Paper</b><div>Reading ৭০ + Writing ৩০</div><div class="barbg"><div class="barfill" id="prog1"></div></div><div id="prog1t">Progress ০%</div></a>
-<a class="subcard" href="#p2sec"><b>✍️ English 2nd Paper</b><div>Grammar ৬০ + Writing ৪০</div><div class="barbg"><div class="barfill" id="prog2"></div></div><div id="prog2t">Progress ০%</div></a>
-<a class="subcard" href="#library"><b>📚 সাজেশন Library</b><div>১ম + ২য় Super Suggestion PDF</div></a>
-<a class="subcard" href="#result"><b>🎯 আমার Target</b><div>পারি / কম পারি / পারি না থেকে হিসাব</div></a>
+<a class="subcard" href="#p1sec" onclick="return showView('topics','p1sec')"><b>📖 English 1st Paper</b><div>Reading ৭০ + Writing ৩০</div><div class="barbg"><div class="barfill" id="prog1"></div></div><div id="prog1t">Progress ০%</div></a>
+<a class="subcard" href="#p2sec" onclick="return showView('topics','p2sec')"><b>✍️ English 2nd Paper</b><div>Grammar ৬০ + Writing ৪০</div><div class="barbg"><div class="barfill" id="prog2"></div></div><div id="prog2t">Progress ০%</div></a>
+<a class="subcard" href="#library" onclick="return showView('library')"><b>📚 সাজেশন Library</b><div>১ম + ২য় Super Suggestion PDF</div></a>
+<a class="subcard" href="#result" onclick="showResult();return false"><b>🎯 আমার Target</b><div>পারি / কম পারি / পারি না থেকে হিসাব</div></a>
 </div>
-<div class="card"><h2>তোমার নাম</h2><input id="name" placeholder="নাম লিখো">
-<h2>লক্ষ — ১ম পত্র</h2><div class="btns" id="t1"></div>
-<h2>লক্ষ — ২য় পত্র</h2><div class="btns" id="t2"></div></div>
+<div class="card" id="dashSummary"><h2>📊 Summary</h2>
+<div class="fout" id="sumOut">এখনো কোনো topic বাছাই করা হয় নাই। English 1st / 2nd থেকে পারি, কম পারি, পারি না বেছে নাও — হিসাব এখানে আসবে।</div>
+<div class="btns"><button onclick="showView('topics','p1sec')">▶️ শুরু করো</button><button onclick="openMenu()">☰ Menu — ৫০ Feature</button></div></div>
+</section>
+<section class="view" id="view-library">
 <div class="card" id="library"><h2>📚 সাজেশন Library — PDF ডাউনলোড</h2>
 <a class="pdf" href="#" onclick="return dlPdf('english-1st-super-suggestion.pdf')">⬇ English 1st Paper — Super Suggestion PDF (২০ পেজ)</a>
 <a class="pdf" href="#" onclick="return dlPdf('english-2nd-super-suggestion.pdf')">⬇ English 2nd Paper — Super Suggestion PDF (২০ পেজ)</a>
@@ -63,17 +81,32 @@ m.innerHTML='PDF ডাউনলোড শুরু হইছে। না ন�
 }catch(e){m.textContent='PDF নামে নাই, আবার চেষ্টা করো।'}return false}
 </script>
 
+</section>
+<section class="view" id="view-topics">
+<div class="card"><h2>তোমার নাম</h2><input id="name" placeholder="নাম লিখো">
+<h2>লক্ষ — ১ম পত্র</h2><div class="btns" id="t1"></div>
+<h2>লক্ষ — ২য় পত্র</h2><div class="btns" id="t2"></div></div>
+<div id="sections"></div>
+</section>
+<section class="view" id="view-result">
+<div class="card" id="result"></div>
+</section>
+</main>
+<div id="menuBackdrop" onclick="closeMenu()"></div>
+<aside id="menuDrawer" aria-hidden="true" aria-label="Menu">
+<div class="drawerHead"><b>☰ Menu</b><button onclick="closeMenu()">✕ বন্ধ</button></div>
 <section class="card" id="features50"><h2>⭐ প্রথম ৫০টা Feature</h2>
 <div class="small">সবগুলো এই ফোনেই কাজ করে, login লাগবে না।</div>
 <h3>🔎 Topic খোঁজা ও Filter</h3>
 <input id="fSearch" placeholder="Topic খোঁজো — যেমন Tag, Paragraph, Seen">
 <div class="btns" id="fFilters">
 <button data-filter="all" class="sel">সব</button><button data-filter="can">✅ পারি</button><button data-filter="some">🟡 কম পারি</button><button data-filter="no">❌ পারি না</button><button data-filter="left">বাকি</button><button data-filter="bm">⭐ Bookmark</button></div>
+<div class="btns"><button onclick="closeMenu();showView('topics','p1sec')">👇 Topic গুলো দেখো</button></div>
 <h3>🎨 দেখা ও পড়া</h3><div class="fgrid">
 <button onclick="toggleDark()">🌙 Dark Mode</button><button onclick="fontSize(1)">🔠 Font বড়</button>
 <button onclick="fontSize(-1)">🔡 Font ছোট</button><button onclick="fontSize(0)">↩️ Font Reset</button>
 <button onclick="toggleWritten()">📕 Written লুকাও/দেখাও</button><button onclick="toggleFull()">⛶ Fullscreen</button>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ উপরে যাও</button><button onclick="randomTopic()">🎲 Random Topic</button></div>
+<button onclick="closeMenu();showView('dashboard')">⬆️ উপরে যাও</button><button onclick="randomTopic()">🎲 Random Topic</button></div>
 <h3>⏱️ Study Timer</h3><div class="count" id="timerOut" style="text-align:center">25:00</div>
 <div class="btns"><button onclick="setTimer(10)">১০ মিনিট</button><button onclick="setTimer(25)">২৫ মিনিট</button><button onclick="setTimer(45)">৪৫ মিনিট</button></div>
 <div class="btns"><button onclick="timerToggle()" id="timerBtn">▶️ Timer শুরু</button><button onclick="timerReset()">↩️ Timer Reset</button>
@@ -101,20 +134,34 @@ m.innerHTML='PDF ডাউনলোড শুরু হইছে। না ন�
 <h3>💾 Save, Share ও Print</h3><div class="fgrid">
 <button onclick="exportData()">⬇ Progress Export</button><button onclick="document.getElementById('importFile').click()">⬆ Progress Import</button>
 <button onclick="copySummary()">📋 Result Copy</button><button onclick="waShare()">💬 WhatsApp Share</button>
-<button onclick="showResult();setTimeout(()=>window.print(),300)">🖨️ Print</button><button onclick="resetAnswers()">🗑️ সব উত্তর Reset</button></div>
+<button onclick="closeMenu();showResult();setTimeout(()=>window.print(),300)">🖨️ Print</button><button onclick="resetAnswers()">🗑️ সব উত্তর Reset</button></div>
 <input type="file" id="importFile" accept=".json,application/json" style="display:none">
 <div class="fout" id="saveOut">তোমার উত্তর, নাম, লক্ষ, bookmark আর note এই ফোনে নিজে নিজে save হয়।</div>
 <h3>📋 ৫০টা Feature-এর List</h3>
 <input id="featSearch" placeholder="Feature খোঁজো">
 <ol id="featureList"></ol></section>
-<div id="sections"></div>
-<div class="card" id="result"></div>
-</main>
+</aside>
+<script>
+function openMenu(){document.body.classList.add('menu-open');document.getElementById('menuDrawer').setAttribute('aria-hidden','false')}
+function closeMenu(){document.body.classList.remove('menu-open');document.getElementById('menuDrawer').setAttribute('aria-hidden','true')}
+function showView(v,anchor){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+let el=document.getElementById('view-'+v);if(el)el.classList.add('active');
+document.querySelectorAll('.nav a[data-view]').forEach(a=>a.classList.toggle('sel',a.dataset.view===v));
+try{history.replaceState(null,'','#'+(anchor||v))}catch(e){}
+if(anchor){setTimeout(()=>{let t=document.getElementById(anchor);if(t)t.scrollIntoView({behavior:'smooth'})},60)}
+else window.scrollTo({top:0,behavior:'smooth'});
+return false}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('load',()=>{let h=location.hash.slice(1);
+if(h==='library')showView(h);else if(h==='result'){showView('result')}else if(h==='topics')showView('topics');
+else if(['p1sec','p2sec','w1sec','w2sec'].includes(h))showView('topics',h);
+else showView('dashboard')});
+</script>
 <div id="bar"><div id="status">সব topic-এ পারি / কম পারি / পারি না বেছে নাও</div><button onclick="showResult()">ফলাফল দেখো →</button></div>
 <script>
 const targets=[['pass','শুধু পাশ',33],['60','৬০',60],['70','৭০',70],['80','৮০+',82],['90','৯০+',92]];
 let target={t1:60,t2:60}, ans={};
-function mkTargets(id,key){const el=document.getElementById(id);targets.forEach(([v,l,n])=>{let b=document.createElement('button');b.textContent=l;if(n===60)b.classList.add('sel');b.onclick=()=>{target[key]=n;[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};el.appendChild(b)})}
+function mkTargets(id,key){const el=document.getElementById(id);targets.forEach(([v,l,n])=>{let b=document.createElement('button');b.textContent=l;if(n===60)b.classList.add('sel');b.onclick=()=>{target[key]=n;[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');update()};el.appendChild(b)})}
 mkTargets('t1','t1');mkTargets('t2','t2');
 const P1=[['Seen Passage MCQ',7],['Seen Passage প্রশ্নের উত্তর',10],['Unseen Passage MCQ',5],['Unseen Information Transfer',5],['Unseen Summary',10],['Matching',5],['Re-arranging',8],['Poem MCQ ও প্রশ্ন',10],['Story MCQ ও প্রশ্ন',10],['Completing Story',15],['Dialogue',15]];
 const P2=[['Q1 Gap Filling with Clues',10],['Q2 Substitution Table',5],['Q3 Right Forms of Verbs',10],['Q4 Changing Sentences',10],['Q5 Tag Questions',5],['Q6 Suffix / Prefix',5],['Q7 Preposition',5],['Q8 Connectors',5],['Q9 Punctuation',5],['Q10 Paragraph',10],['Q11 Email / Letter / Application',10],['Q12 Composition',20]];
@@ -135,11 +182,13 @@ let d1=Object.values(ans).filter(a=>a.sec==='p1').length,d2=Object.values(ans).f
 let pc1=Math.round(d1/P1.length*100),pc2=Math.round(d2/P2.length*100);
 document.getElementById('prog1').style.width=pc1+'%';document.getElementById('prog2').style.width=pc2+'%';
 document.getElementById('prog1t').textContent=`Progress ${pc1}% • সম্ভাব্য ${Math.round(calc('p1'))}/১০০`;
-document.getElementById('prog2t').textContent=`Progress ${pc2}% • সম্ভাব্য ${Math.round(calc('p2'))}/১০০`;document.getElementById('status').textContent=`${total}টা বলা হয়েছে • সম্ভাব্য ১ম ${Math.round(calc('p1'))}/১০০, ২য় ${Math.round(calc('p2'))}/১০০`}
+document.getElementById('prog2t').textContent=`Progress ${pc2}% • সম্ভাব্য ${Math.round(calc('p2'))}/১০০`;document.getElementById('status').textContent=`${total}টা বলা হয়েছে • সম্ভাব্য ১ম ${Math.round(calc('p1'))}/১০০, ২য় ${Math.round(calc('p2'))}/১০০`
+let so=document.getElementById('sumOut');if(so){let e1=Math.round(calc('p1')),e2=Math.round(calc('p2')),tt=e1+e2;
+so.textContent=total?('সম্ভাব্য ১ম পত্র: '+e1+'/১০০ (লক্ষ '+target.t1+')\nসম্ভাব্য ২য় পত্র: '+e2+'/১০০ (লক্ষ '+target.t2+')\nমোট: '+tt+'/২০০ — '+(tt>=66?'পাশের উপরে ✅':'পাশ ৬৬ থেকে বাকি '+(66-tt))+'\nবলা হয়েছে: '+total+'টা topic'):'এখনো কোনো topic বাছাই করা হয় নাই। English 1st / 2nd থেকে পারি, কম পারি, পারি না বেছে নাও — হিসাব এখানে আসবে।'}}
 function showResult(){let e1=Math.round(calc('p1')),e2=Math.round(calc('p2')),tot=e1+e2;
 let must=Object.values(ans).filter(a=>(a.sec==='p1'||a.sec==='p2')&&a.level!=='can').sort((a,b)=>b.mark-a.mark);
 let rec=tot>=160?'৮০+ দুই পত্রেই':tot>=130?'৭০ লক্ষ ঠিক আছে':tot>=100?'৬০ লক্ষ ঠিক আছে':'আগে পাশের লক্ষ, তারপর ৬০';
-let r=document.getElementById('result');r.style.display='block';
+showView('result');let r=document.getElementById('result');r.style.display='block';
 r.innerHTML=`<h2>ফলাফল — ${document.getElementById('name').value||'শিক্ষার্থী'}</h2>
 <p>সম্ভাব্য: ১ম পত্র <b>${e1}/১০০</b> (লক্ষ ${target.t1}, বাকি ${Math.max(0,target.t1-e1)})<br>
 ২য় পত্র <b>${e2}/১০০</b> (লক্ষ ${target.t2}, বাকি ${Math.max(0,target.t2-e2)})<br>
@@ -147,7 +196,7 @@ r.innerHTML=`<h2>ফলাফল — ${document.getElementById('name').value||'�
 <p>তোমার লক্ষ হওয়া উচিত: <b>${rec}</b></p>
 <h3>পারতেই হবে (আগে এগুলো)</h3><ul>${must.map(a=>`<li>${a.name} — ${a.level==='some'?'কম পারো':'পারো না'}</li>`).join('')||'<li>সব পারো, এখন practice</li>'}</ul>
 <button onclick="makeForm()">⬇ ফর্ম Image ডাউনলোড</button><div id="formbox"></div>`;
-r.scrollIntoView({behavior:'smooth'})}
+window.scrollTo({top:0,behavior:'smooth'})}
 function makeForm(){let e1=Math.round(calc('p1')),e2=Math.round(calc('p2'));
 let must=Object.values(ans).filter(a=>a.level!=='can').slice(0,18);
 let c=document.createElement('canvas');c.width=900;c.height=1200;let x=c.getContext('2d');
@@ -204,7 +253,7 @@ let writtenHidden=false;function toggleWritten(){writtenHidden=!writtenHidden;
 cards.forEach(c=>{if(c.dataset.sec==='w1'||c.dataset.sec==='w2')c.style.display=writtenHidden?'none':''});if(!writtenHidden)applyFilters()}
 function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
 function randomTopic(){let vis=cards.filter(c=>c.style.display!=='none');if(!vis.length)vis=cards;
-let c=vis[Math.floor(Math.random()*vis.length)];cards.forEach(x=>x.classList.remove('hl'));c.classList.add('hl');
+let c=vis[Math.floor(Math.random()*vis.length)];cards.forEach(x=>x.classList.remove('hl'));c.classList.add('hl');closeMenu();showView('topics');
 c.scrollIntoView({behavior:'smooth',block:'center'});$('calcOut').textContent='🎲 এখন এটা পড়ো: '+c.querySelector('.topic').textContent}
 let tSec=1500,tPreset=25,tInt=null,beepOn=store.get('beep',true);
 function tShow(){$('timerOut').textContent=String(Math.floor(tSec/60)).padStart(2,'0')+':'+String(tSec%60).padStart(2,'0')}
