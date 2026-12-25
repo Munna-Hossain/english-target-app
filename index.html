@@ -25,6 +25,15 @@ h2{color:#5b21b6} .topic{font-weight:700;font-size:17px}
 .barfill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#16a34a);transition:.3s}
 .count{font-size:34px;font-weight:800}.nav{display:flex;gap:8px;overflow:auto;padding:8px 0}.nav a{background:#fff;color:#5b21b6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:99px;white-space:nowrap}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.count{font-size:28px}}
+
+body.dark{background:#17102b;color:#f3efff}body.dark .card,body.dark .subcard,body.dark .nav a{background:#2a1b4d;color:#f3efff}
+body.dark input{background:#1d1238;color:#fff;border-color:#7c3aed}body.dark #bar{background:#241243;color:#fff}
+body{font-size:var(--fs,16px)}button,input{font-size:1em}.topic{font-size:1.08em}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fgrid button{min-width:0}
+.fout{background:#f5f3ff;border-radius:12px;padding:12px;margin:10px 0;white-space:pre-wrap}
+body.dark .fout{background:#1d1238}.hl{outline:4px solid #f59e0b!important}
+#featureList li{margin:5px 0}.small{font-size:.9em;opacity:.9}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><h1 style="font-size:34px;letter-spacing:.5px">Wisdom Sure Success</h1><div style="font-size:20px;font-weight:700;margin-top:6px">English 1st + 2nd Target App</div><div class="sub">SSC 2027<br>দুই পত্র মিলে ২০০, পাশ ৬৬ একসাথে</div></header>
 <main>
@@ -53,6 +62,51 @@ const a=document.createElement('a');a.href=url;a.download=name;document.body.app
 m.innerHTML='PDF ডাউনলোড শুরু হইছে। না নামলে <a href="'+url+'" download="'+name+'">এখানে চাপ দাও</a>';
 }catch(e){m.textContent='PDF নামে নাই, আবার চেষ্টা করো।'}return false}
 </script>
+
+<section class="card" id="features50"><h2>⭐ প্রথম ৫০টা Feature</h2>
+<div class="small">সবগুলো এই ফোনেই কাজ করে, login লাগবে না।</div>
+<h3>🔎 Topic খোঁজা ও Filter</h3>
+<input id="fSearch" placeholder="Topic খোঁজো — যেমন Tag, Paragraph, Seen">
+<div class="btns" id="fFilters">
+<button data-filter="all" class="sel">সব</button><button data-filter="can">✅ পারি</button><button data-filter="some">🟡 কম পারি</button><button data-filter="no">❌ পারি না</button><button data-filter="left">বাকি</button><button data-filter="bm">⭐ Bookmark</button></div>
+<h3>🎨 দেখা ও পড়া</h3><div class="fgrid">
+<button onclick="toggleDark()">🌙 Dark Mode</button><button onclick="fontSize(1)">🔠 Font বড়</button>
+<button onclick="fontSize(-1)">🔡 Font ছোট</button><button onclick="fontSize(0)">↩️ Font Reset</button>
+<button onclick="toggleWritten()">📕 Written লুকাও/দেখাও</button><button onclick="toggleFull()">⛶ Fullscreen</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ উপরে যাও</button><button onclick="randomTopic()">🎲 Random Topic</button></div>
+<h3>⏱️ Study Timer</h3><div class="count" id="timerOut" style="text-align:center">25:00</div>
+<div class="btns"><button onclick="setTimer(10)">১০ মিনিট</button><button onclick="setTimer(25)">২৫ মিনিট</button><button onclick="setTimer(45)">৪৫ মিনিট</button></div>
+<div class="btns"><button onclick="timerToggle()" id="timerBtn">▶️ Timer শুরু</button><button onclick="timerReset()">↩️ Timer Reset</button>
+<button onclick="toggleBeep()" id="beepBtn">🔔 Beep: চালু</button><button onclick="beep()">🔊 Beep Test</button></div>
+<div class="fout" id="pomoOut"></div>
+<h3>🎯 আজকের লক্ষ ও হিসাব</h3>
+<label>আজ কত মিনিট পড়বা?<input id="goalMin" type="number" min="0" placeholder="যেমন ৬০"></label>
+<div class="btns"><button onclick="saveGoal()">লক্ষ Save</button><button onclick="addStudy(5)">+৫ মিনিট পড়লাম</button><button onclick="addStudy(25)">+২৫ মিনিট পড়লাম</button></div>
+<div class="fout" id="studyOut"></div>
+<label>দুই পত্রে মোট কত পেতে পারো মনে হয়? (২০০-এর মধ্যে)<input id="passIn" type="number" min="0" max="200" placeholder="যেমন ৫৫"></label>
+<div class="btns"><button onclick="passGap()">পাশের হিসাব</button><button onclick="targetGap()">Target থেকে কত বাকি</button>
+<button onclick="weakList(false)">দুর্বল Topic List</button><button onclick="weakList(true)">পারতেই হবে — নম্বর অনুযায়ী</button></div>
+<div class="fout" id="calcOut">হিসাব এখানে আসবে।</div>
+<div class="fout" id="countOut"></div>
+<h3>📚 প্রতিদিনের Practice</h3><div class="fout" id="quoteOut"></div>
+<div class="btns"><button onclick="nextQuote()">💬 নতুন Motivation</button><button onclick="nextTip()">💡 Grammar Tip</button></div>
+<div class="fout" id="tipOut"></div>
+<div class="fout" id="vocabOut" onclick="flipVocab()"></div>
+<div class="btns"><button onclick="flipVocab()">🔄 Word-এর অর্থ</button><button onclick="nextVocab()">➡️ পরের Word</button></div>
+<div class="btns"><button onclick="randFrom('Paragraph:')">🎲 Random Paragraph</button><button onclick="randFrom('Dialogue:')">🎲 Random Dialogue</button><button onclick="randFrom('Completing Story:')">🎲 Random Story</button></div>
+<h3>✅ আজকের Checklist</h3>
+<label><input type="checkbox" class="todayChk" style="width:auto"> ১টা Grammar topic practice</label><br>
+<label><input type="checkbox" class="todayChk" style="width:auto"> ১টা Written topic লেখা</label><br>
+<label><input type="checkbox" class="todayChk" style="width:auto"> ভুলগুলো আবার দেখা</label>
+<h3>💾 Save, Share ও Print</h3><div class="fgrid">
+<button onclick="exportData()">⬇ Progress Export</button><button onclick="document.getElementById('importFile').click()">⬆ Progress Import</button>
+<button onclick="copySummary()">📋 Result Copy</button><button onclick="waShare()">💬 WhatsApp Share</button>
+<button onclick="showResult();setTimeout(()=>window.print(),300)">🖨️ Print</button><button onclick="resetAnswers()">🗑️ সব উত্তর Reset</button></div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none">
+<div class="fout" id="saveOut">তোমার উত্তর, নাম, লক্ষ, bookmark আর note এই ফোনে নিজে নিজে save হয়।</div>
+<h3>📋 ৫০টা Feature-এর List</h3>
+<input id="featSearch" placeholder="Feature খোঁজো">
+<ol id="featureList"></ol></section>
 <div id="sections"></div>
 <div class="card" id="result"></div>
 </main>
@@ -107,4 +161,106 @@ let url=c.toDataURL('image/png');
 document.getElementById('formbox').innerHTML=`<p>ছবিটা চেপে ধরে Save করো, অথবা নিচের বাটনে ডাউনলোড করো।</p><img src="${url}" style="max-width:100%"><a class="pdf" href="${url}" download="english-target-form.png">⬇ Form Image ডাউনলোড</a>`}
 
 (function(){let exam=new Date('2027-03-18T10:00:00+06:00'),now=new Date();let days=Math.max(0,Math.ceil((exam-now)/86400000));document.getElementById('countdown').textContent=days+' দিন বাকি';})();
-</script></body></html>
+</script>
+<script>
+const FEATURES=['Topic Search','Filter: সব Topic','Filter: পারি','Filter: কম পারি','Filter: পারি না','Filter: বাকি আছে','Filter: Bookmark করা','প্রতি Topic-এ Bookmark ⭐','প্রতি Topic-এ নিজের Note','Dark Mode','Font বড় করা','Font ছোট করা','Font Reset','Written Section লুকানো/দেখানো','Fullscreen Mode','Back to Top','Random Topic বাছাই','Study Timer শুরু/থামানো','Timer ১০ মিনিট Preset','Timer ২৫ মিনিট Preset','Timer ৪৫ মিনিট Preset','Timer Reset','Timer শেষে Beep চালু/বন্ধ','Beep Test','Pomodoro শেষের হিসাব','আজকের পড়ার লক্ষ (মিনিট)','পড়া মিনিট যোগ করা (+৫/+২৫)','শেষ ৭ দিনের পড়ার হিসাব','Study Streak হিসাব','পাশের হিসাব (২০০-এ ৬৬)','Target থেকে কত বাকি','দুর্বল Topic List','পারতেই হবে — নম্বর অনুযায়ী সাজানো','English 1st পরীক্ষার Countdown','English 2nd পরীক্ষার Countdown','Math পরীক্ষার Countdown','Motivation লাইন বদলানো','Grammar Tip বদলানো','Vocabulary Flashcard','Flashcard-এর অর্থ উল্টানো','পরের Vocabulary Word','Random Paragraph Topic','Random Dialogue Topic','Random Completing Story Topic','আজকের Checklist (save হয়)','Progress Export (JSON)','Progress Import (JSON)','Result Summary Copy','WhatsApp-এ Result Share','Print ও সব উত্তর Reset'];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{let v=localStorage.getItem('wss50_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wss50_'+k,JSON.stringify(v))}catch(e){}}};
+let bookmarks=new Set(store.get('bm',[])),notes=store.get('notes',{}),curFilter='all';
+const secKeys=['p1','p2','w1','w2'],secLens=[P1.length,P2.length,W1.length,W2.length];
+let cards=[...document.querySelectorAll('#sections .card')],ci=0;
+secKeys.forEach((k,si)=>{for(let i=0;i<secLens[si];i++){let c=cards[ci++];if(!c)continue;c.dataset.id=k+i;c.dataset.sec=k;
+let row=document.createElement('div');row.className='btns';
+let bm=document.createElement('button');bm.textContent=bookmarks.has(k+i)?'⭐ Bookmark করা':'☆ Bookmark';
+bm.onclick=()=>{bookmarks.has(k+i)?bookmarks.delete(k+i):bookmarks.add(k+i);bm.textContent=bookmarks.has(k+i)?'⭐ Bookmark করা':'☆ Bookmark';store.set('bm',[...bookmarks]);applyFilters()};
+let nt=document.createElement('button');nt.textContent='📝 Note';
+let nd=document.createElement('div');nd.className='fout';nd.style.display=notes[k+i]?'block':'none';nd.textContent=notes[k+i]||'';
+nt.onclick=()=>{let v=prompt('এই topic নিয়ে note লিখো:',notes[k+i]||'');if(v===null)return;notes[k+i]=v;store.set('notes',notes);nd.textContent=v;nd.style.display=v?'block':'none'};
+row.append(bm,nt);c.append(row,nd)}});
+function applyFilters(){let q=$('fSearch').value.trim().toLowerCase();
+cards.forEach(c=>{let a=ans[c.dataset.id],show=true;
+if(curFilter==='bm')show=bookmarks.has(c.dataset.id);
+else if(curFilter==='left')show=!a;
+else if(curFilter!=='all')show=a&&a.level===curFilter;
+if(q)show=show&&c.querySelector('.topic').textContent.toLowerCase().includes(q);
+c.style.display=show?'':'none'})}
+$('fSearch').addEventListener('input',applyFilters);
+document.querySelectorAll('#fFilters button').forEach(b=>b.onclick=()=>{curFilter=b.dataset.filter;document.querySelectorAll('#fFilters button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');applyFilters()});
+function saveState(){store.set('state',{name:$('name').value,target,ans})}
+$('sections').addEventListener('click',()=>setTimeout(saveState,0));
+$('name').addEventListener('input',saveState);
+document.querySelectorAll('#t1 button,#t2 button').forEach(b=>b.addEventListener('click',()=>setTimeout(saveState,0)));
+(function restore(){let st=store.get('state',null);if(!st)return;
+if(st.name)$('name').value=st.name;
+if(st.target){[['t1',st.target.t1],['t2',st.target.t2]].forEach(([id,v])=>{let i=targets.findIndex(t=>t[2]===v);if(i>=0)document.querySelectorAll('#'+id+' button')[i].click()})}
+if(st.ans){ans=st.ans;cards.forEach(c=>{let a=ans[c.dataset.id];if(!a)return;let idx=['can','some','no'].indexOf(a.level);let btns=c.querySelectorAll('.btns button');if(btns[idx])btns[idx].classList.add('sel')});update()}
+$('saveOut').textContent='আগের save করা progress ফিরিয়ে আনা হয়েছে।'})();
+function toggleDark(){document.body.classList.toggle('dark');store.set('dark',document.body.classList.contains('dark'))}
+if(store.get('dark',false))document.body.classList.add('dark');
+let fs=store.get('fs',16);function applyFs(){document.body.style.setProperty('--fs',fs+'px')}
+function fontSize(d){fs=d===0?16:Math.min(22,Math.max(13,fs+d));store.set('fs',fs);applyFs()}applyFs();
+let writtenHidden=false;function toggleWritten(){writtenHidden=!writtenHidden;
+['w1sec','w2sec'].forEach(id=>$(id).style.display=writtenHidden?'none':'');
+cards.forEach(c=>{if(c.dataset.sec==='w1'||c.dataset.sec==='w2')c.style.display=writtenHidden?'none':''});if(!writtenHidden)applyFilters()}
+function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+function randomTopic(){let vis=cards.filter(c=>c.style.display!=='none');if(!vis.length)vis=cards;
+let c=vis[Math.floor(Math.random()*vis.length)];cards.forEach(x=>x.classList.remove('hl'));c.classList.add('hl');
+c.scrollIntoView({behavior:'smooth',block:'center'});$('calcOut').textContent='🎲 এখন এটা পড়ো: '+c.querySelector('.topic').textContent}
+let tSec=1500,tPreset=25,tInt=null,beepOn=store.get('beep',true);
+function tShow(){$('timerOut').textContent=String(Math.floor(tSec/60)).padStart(2,'0')+':'+String(tSec%60).padStart(2,'0')}
+function setTimer(m){tPreset=m;tSec=m*60;clearInterval(tInt);tInt=null;$('timerBtn').textContent='▶️ Timer শুরু';tShow()}
+function timerReset(){setTimer(tPreset)}
+function timerToggle(){if(tInt){clearInterval(tInt);tInt=null;$('timerBtn').textContent='▶️ আবার শুরু';return}
+$('timerBtn').textContent='⏸️ থামাও';
+tInt=setInterval(()=>{tSec--;tShow();if(tSec<=0){clearInterval(tInt);tInt=null;$('timerBtn').textContent='▶️ Timer শুরু';
+let n=store.get('pomo',0)+1;store.set('pomo',n);pomoShow();if(beepOn)beep();$('calcOut').textContent='✅ Timer শেষ! একটু বিশ্রাম নাও।'}},1000)}
+function pomoShow(){$('pomoOut').textContent='🍅 শেষ করা Pomodoro: '+store.get('pomo',0)+'টা'}
+function toggleBeep(){beepOn=!beepOn;store.set('beep',beepOn);$('beepBtn').textContent='🔔 Beep: '+(beepOn?'চালু':'বন্ধ')}
+function beep(){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ctx.currentTime+.5)}catch(e){}}
+$('beepBtn').textContent='🔔 Beep: '+(beepOn?'চালু':'বন্ধ');tShow();pomoShow();
+function today(){return new Date().toISOString().slice(0,10)}
+function studyShow(){let log=store.get('study',{}),goal=store.get('goal',0),t=today();
+let last=[];for(let i=6;i>=0;i--){let d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);last.push(d.slice(5)+': '+(log[d]||0)+' মি.')}
+let streak=0;for(let i=0;;i++){let d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);if(log[d]>0)streak++;else if(i===0)continue;else break}
+$('studyOut').textContent='আজ পড়া: '+(log[t]||0)+' মিনিট'+(goal?' / লক্ষ '+goal+' মিনিট':'')+'\n🔥 Streak: '+streak+' দিন\nশেষ ৭ দিন — '+last.join(' • ')}
+function saveGoal(){store.set('goal',+$('goalMin').value||0);studyShow()}
+function addStudy(m){let log=store.get('study',{});log[today()]=(log[today()]||0)+m;store.set('study',log);studyShow()}
+$('goalMin').value=store.get('goal','')||'';studyShow();
+function passGap(){let v=+$('passIn').value||0;$('calcOut').textContent=v>=66?'✅ '+v+'/২০০ — পাশের উপরে, '+(v-66)+' বেশি।':'❌ '+v+'/২০০ — পাশ ৬৬ থেকে আর '+(66-v)+' লাগবে।'}
+function targetGap(){$('calcOut').textContent='১ম পত্র: সম্ভাব্য '+Math.round(calc('p1'))+', লক্ষ '+target.t1+', বাকি '+Math.max(0,target.t1-Math.round(calc('p1')))+'\n২য় পত্র: সম্ভাব্য '+Math.round(calc('p2'))+', লক্ষ '+target.t2+', বাকি '+Math.max(0,target.t2-Math.round(calc('p2')))}
+function weakList(must){let list=Object.values(ans).filter(a=>a.level!=='can'&&(!must||a.sec==='p1'||a.sec==='p2')).sort((a,b)=>b.mark-a.mark);
+$('calcOut').textContent=list.length?list.map((a,i)=>(i+1)+'. '+a.name+' ('+a.mark+' নম্বর, '+(a.level==='some'?'কম পারি':'পারি না')+')').join('\n'):'কোনো দুর্বল topic বলা হয় নাই। আগে পারি/কম পারি/পারি না বেছে নাও।'}
+(function counts(){let f=(label,date)=>{let d=Math.max(0,Math.ceil((new Date(date)-new Date())/86400000));return label+': '+d+' দিন বাকি'};
+$('countOut').textContent='📅 '+f('English 1st (১৮ মার্চ ২০২৭)','2027-03-18T10:00:00+06:00')+'\n📅 '+f('English 2nd (২১ মার্চ ২০২৭)','2027-03-21T10:00:00+06:00')+'\n📅 '+f('Math (২৫ মার্চ ২০২৭)','2027-03-25T10:00:00+06:00')})();
+const QUOTES=['কষ্ট করলে পাশ, না করলে F+। সিদ্ধান্ত তোমার।','প্রতিদিন একটা topic শেষ করলেই পরীক্ষার আগে সব শেষ।','দুই পত্র মিলে ৬৬ — এক পত্রে কম হলেও আরেকটায় পুষিয়ে নেওয়া যায়।','আগে সহজ নম্বরগুলো নিশ্চিত করো, তারপর কঠিনটা।'];
+let qi=0;function nextQuote(){$('quoteOut').textContent='💬 '+QUOTES[qi++%QUOTES.length]}nextQuote();
+const TIPS=['Tag Question: বাক্য positive হলে tag negative, negative হলে tag positive।','Right Forms: yesterday/last থাকলে verb-এর past form।','Preposition: good at, afraid of, proud of — মুখস্থ রাখো।','Changing Sentence: Assertive থেকে Interrogative-এ সাহায্যকারী verb আগে আসে।','Suffix/Prefix: un-, dis-, in- মানে না; -ful মানে ভরা, -less মানে ছাড়া।'];
+let ti=0;function nextTip(){$('tipOut').textContent='💡 '+TIPS[ti++%TIPS.length]}nextTip();
+const VOCAB=[['Honesty','সততা'],['Courage','সাহস'],['Pollution','দূষণ'],['Environment','পরিবেশ'],['Knowledge','জ্ঞান'],['Success','সফলতা'],['Patience','ধৈর্য'],['Journey','ভ্রমণ']];
+let vi=0,vFlip=false;function vocabShow(){$('vocabOut').textContent='📖 '+(vFlip?VOCAB[vi][0]+' = '+VOCAB[vi][1]:VOCAB[vi][0]+' — অর্থ দেখতে চাপ দাও')}
+function flipVocab(){vFlip=!vFlip;vocabShow()}function nextVocab(){vi=(vi+1)%VOCAB.length;vFlip=false;vocabShow()}vocabShow();
+function randFrom(prefix){let all=[...W1,...W2].filter(x=>x.startsWith(prefix));
+$('calcOut').textContent='🎲 আজ এটা লেখো: '+all[Math.floor(Math.random()*all.length)]}
+let chkKey='chk_'+today(),chkSaved=store.get(chkKey,[false,false,false]);
+document.querySelectorAll('.todayChk').forEach((c,i)=>{c.checked=!!chkSaved[i];
+c.onchange=()=>{chkSaved[i]=c.checked;store.set(chkKey,chkSaved)}});
+function summary(){return 'Wisdom Sure Success — English Target\nনাম: '+($('name').value||'')+'\nসম্ভাব্য ১ম: '+Math.round(calc('p1'))+'/100 (লক্ষ '+target.t1+')\nসম্ভাব্য ২য়: '+Math.round(calc('p2'))+'/100 (লক্ষ '+target.t2+')\nমোট: '+(Math.round(calc('p1'))+Math.round(calc('p2')))+'/200 (পাশ 66)'}
+function exportData(){let data={name:$('name').value,target,ans,bookmarks:[...bookmarks],notes};
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.download='wisdom-english-progress.json';a.click();$('saveOut').textContent='Progress file ডাউনলোড হইছে।'}
+$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());
+if(d.name)$('name').value=d.name;if(d.ans)ans=d.ans;if(d.target)target=d.target;
+bookmarks=new Set(d.bookmarks||[]);notes=d.notes||{};store.set('bm',[...bookmarks]);store.set('notes',notes);saveState();
+$('saveOut').textContent='Progress import হইছে। Page আবার খুললে সব দেখা যাবে।';update()}catch(err){$('saveOut').textContent='File-টা ঠিক নাই, import হয় নাই।'}});
+async function copySummary(){try{await navigator.clipboard.writeText(summary());$('saveOut').textContent='Result copy হইছে।'}
+catch(e){let t=document.createElement('textarea');t.value=summary();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('saveOut').textContent='Result copy হইছে।'}}
+function waShare(){window.open('https://wa.me/?text='+encodeURIComponent(summary()),'_blank')}
+function resetAnswers(){if(!confirm('সব পারি/কম পারি/পারি না মুছে যাবে। ঠিক আছে?'))return;
+ans={};cards.forEach(c=>c.querySelectorAll('.btns button').forEach(b=>b.classList.remove('sel')));
+saveState();update();applyFilters();$('result').style.display='none';$('saveOut').textContent='সব উত্তর reset হইছে।'}
+$('featureList').innerHTML=FEATURES.map(f=>'<li>'+f+'</li>').join('');
+$('featSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();
+document.querySelectorAll('#featureList li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(q)?'':'none')});
+</script>
+</body></html>
